@@ -1,0 +1,777 @@
+/* Basic Reset and Variables */
+:root {
+    --primary-pink: #FFCCD5; /* Light Pink Background */
+    --accent-red: #D4384D;
+    --text-dark: #333;
+    --text-light: #fff;
+    --font-family: 'Roboto', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* --- MODIFIED: Background added to the entire body --- */
+body {
+    /* Base color for the entire page */
+    background-color: var(--primary-pink); 
+    
+    /* Radial gradient to create the subtle lighter circle effect, matching the image */
+    background-image: radial-gradient(circle at right center, 
+        rgba(255, 255, 255, 0.4) 0%,   /* Faint white start */
+        rgba(255, 204, 213, 0) 70%     /* Fades out to transparent */
+    );
+    
+    /* Ensure the body covers the entire viewport */
+    min-height: 100vh;
+    
+    font-family: var(--font-family);
+    color: var(--text-dark);
+}
+/* --- END MODIFIED BODY --- */
+
+/* --- Header/Navbar Styling --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* Increased padding so the navbar is taller and feels more prominent */
+    padding: 44px 160px;
+    background-color: var(--text-light);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.12);
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+}
+
+.logo-icon {
+    font-size: 84px;
+    color: var(--accent-red);
+    margin-right: 10px;
+    /* This will need custom styling to match the logo image */
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    font-size: 18px;
+    line-height: 1;
+}
+
+.nav-logo img {
+    height: 64px; /* main logo height in navbar */
+    width: auto;
+    display: block;
+}
+
+.company-name {
+    font-weight: 900;
+}
+
+.tagline {
+    font-style: italic;
+    color: #888;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-dark);
+    margin: 0 40px;
+    font-size: 30px;
+    font-weight: 900;
+}
+
+.quote-btn {
+    background-color: var(--accent-red);
+    color: var(--text-light);
+    border: none;
+    padding: 24px 54px;
+    border-radius: 40px;
+    cursor: pointer;
+    font-weight: 900;
+    box-shadow: 0 16px 44px rgba(212,56,77,0.22);
+    font-size: 22px;
+}
+
+/* --- Hero Section Styling --- */
+.hero-section {
+    /* MODIFIED: Removed background-color and background gradient, as it is now on the body */
+    padding: 50px 80px 0; /* Add bottom padding to account for image extending out */
+    /* Make the hero fill the initial viewport so the pink gradient is visible on load */
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden; /* To prevent badges from causing scroll */
+}
+
+.content-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.text-content {
+    flex: 1;
+    max-width: 50%;
+    padding-top: 50px;
+}
+
+.text-content h1 {
+    font-size: 6.0em; /* larger headline to match reference */
+    font-weight: 900;
+    line-height: 1.02;
+    margin-bottom: 12px;
+}
+
+.text-content .highlight {
+    color: var(--accent-red);
+    text-decoration: none !important;
+    background: none !important;
+    border-bottom: none !important;
+}
+
+/* Highlight wrap containing the underline image */
+.highlight-wrap{display:inline-block;position:relative;padding-bottom:6px}
+.bg-underline{display:block;margin:4px auto 0;width:380px;height:auto;pointer-events:none;opacity:0.98}
+
+@media (max-width:1024px){
+    .bg-underline{width:260px;margin-top:3px}
+}
+@media (max-width:768px){
+    .bg-underline{width:180px;margin-top:2px}
+}
+
+.text-content p {
+    font-size: 1.15em; /* slightly larger body copy */
+    line-height: 1.6;
+    max-width: 74%;
+    margin-bottom: 30px;
+}
+
+.action-buttons .btn {
+    padding: 22px 44px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 1.05em;
+    margin-right: 15px;
+}
+
+.resume-btn {
+    background-color: var(--accent-red);
+    color: var(--text-light);
+}
+
+.contact-btn {
+    background-color: var(--text-light);
+    color: var(--accent-red);
+    border: 2px solid var(--accent-red);
+}
+
+/* --- Image and Badges Styling --- */
+.image-content {
+    position: relative;
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.image-content img {
+    /* Set this to the actual image file path and size */
+    width: auto;
+    height: 920px; /* extra-large hero image */
+    object-fit: contain;
+    display: block;
+    position: relative;
+    z-index: 1;
+}
+
+/* Badge common styling */
+.rating-badge, .stats-badge {
+    position: absolute;
+    background-color: var(--text-light);
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    padding: 15px 25px;
+    z-index: 2;
+}
+
+/* Rating Badge */
+.rating-badge {
+    left: -100px; /* Adjusted to try and match image positioning */
+    bottom: 100px;
+    display: flex;
+    align-items: center;
+    width: 250px;
+}
+
+.rating-number {
+    font-size: 3.8em;
+    font-weight: 900;
+    color: var(--text-dark);
+    margin-right: 15px;
+}
+
+.stars {
+    color: gold;
+}
+    /* Basic Reset and Variables */
+:root {
+    --primary-pink: #FFCCD5; /* Light Pink Background */
+    --accent-red: #D4384D;
+    --text-dark: #333;
+    --text-light: #fff;
+    --font-family: 'Roboto', sans-serif;
+    --card-bg-color: #ffffff; /* White background for the cards */
+    --tag-bg-color: #fde8ed; /* Pinkish background for the "What You Get" tag */
+    --tag-text-color: #d16e8b; /* Pinkish text color for the tag */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* --- MODIFIED: Body Styles with Gradient --- */
+body {
+    background-color: var(--primary-pink); 
+    background-image: radial-gradient(circle at right center, 
+        rgba(255, 255, 255, 0.4) 0%,   
+        rgba(255, 204, 213, 0) 70%     
+    );
+    min-height: 100vh;
+    font-family: var(--font-family);
+    color: var(--text-dark);
+    /* Adding a smooth transition for the color change */
+    transition: background-color 0.5s ease; 
+}
+/* --- END MODIFIED BODY --- */
+
+/* --- Existing Navbar Styling --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 80px;
+    background-color: var(--text-light); 
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+}
+
+.logo-icon {
+    font-size: 30px;
+    color: var(--accent-red);
+    margin-right: 5px;
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    font-size: 14px;
+    line-height: 1;
+}
+
+.company-name {
+    font-weight: 900;
+}
+
+.tagline {
+    font-style: italic;
+    color: #888;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-dark);
+    margin: 0 15px;
+    font-size: 16px;
+}
+
+.quote-btn {
+    background-color: var(--accent-red);
+    color: var(--text-light);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+/* Responsive navbar adjustments for smaller screens after increasing sizes */
+@media (max-width: 900px) {
+    .navbar { padding: 18px 28px; }
+    .logo-icon { font-size: 48px; }
+    .nav-links a { font-size: 18px; margin: 0 10px; }
+    .quote-btn { padding: 10px 16px; font-size: 14px; border-radius: 6px; }
+}
+
+@media (max-width: 480px) {
+    .navbar { padding: 10px 14px; }
+    .logo-icon { font-size: 40px; }
+    .quote-btn { padding: 8px 12px; font-size: 13px; }
+}
+
+/* --- Existing Hero Section Styling --- */
+.hero-section {
+    padding: 50px 80px 0; 
+    /* Ensure the hero visually fills the viewport on first load */
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden; 
+    /* The hero section itself is contained by the body's pink color */
+}
+
+.content-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.text-content {
+    flex: 1;
+    max-width: 50%;
+    padding-top: 50px;
+}
+
+.text-content h1 {
+    font-size: 4em;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.text-content .highlight {
+    color: var(--accent-red);
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+}
+
+.text-content p {
+    font-size: 1em;
+    line-height: 1.6;
+    max-width: 80%;
+    margin-bottom: 30px;
+}
+
+.action-buttons .btn {
+    padding: 18px 36px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.9em;
+    margin-right: 15px;
+}
+
+.resume-btn {
+    background-color: var(--accent-red);
+    color: var(--text-light);
+}
+
+.contact-btn {
+    background-color: var(--text-light);
+    color: var(--accent-red);
+    border: 2px solid var(--accent-red);
+}
+
+.image-content {
+    position: relative;
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.image-content img {
+    width: auto;
+    height: 600px; 
+    object-fit: contain;
+    display: block;
+    position: relative;
+    z-index: 1;
+}
+
+.rating-badge, .stats-badge {
+    position: absolute;
+    background-color: var(--text-light);
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    padding: 15px 25px;
+    z-index: 2;
+}
+
+.rating-badge {
+    left: -100px; 
+    bottom: 100px;
+    display: flex;
+    align-items: center;
+    width: 250px;
+}
+
+.rating-number {
+    font-size: 3.2em;
+    font-weight: 900;
+    color: var(--text-dark);
+    margin-right: 15px;
+}
+
+.stars {
+    color: gold;
+    font-size: 1.2em;
+    letter-spacing: 2px;
+    line-height: 1;
+}
+
+.rating-text {
+    font-size: 0.8em;
+    font-weight: 700;
+    position: absolute;
+    bottom: 15px;
+    left: 80px;
+}
+
+.stats-badge {
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    width: 200px;
+    text-align: right;
+}
+
+.graduation-cap {
+    font-size: 2em;
+    color: var(--accent-red);
+    margin-right: 10px;
+}
+
+.graduation-cap img {
+    display: block;
+    width: 44px;
+    height: 44px;
+}
+
+.stats-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.stats-text .count {
+    font-size: 1.2em;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.stats-text .description {
+    font-size: 0.7em;
+    color: #666;
+}
+
+/* --- NEW Service Offerings Section Styling --- */
+.service-offerings {
+    /* Sets the background to white immediately below the hero section */
+    background-color: var(--text-light);
+    padding: 80px 0;
+    text-align: center;
+}
+
+.service-container {
+    max-width: 1400px; /* give more horizontal room so cards can be wider */
+    margin: 0 auto;
+    padding: 0 30px;
+}
+
+.service-header {
+    margin-bottom: 60px;
+}
+
+.service-tag {
+    display: inline-block;
+    background-color: var(--tag-bg-color);
+    color: var(--tag-text-color);
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.service-header h2 {
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin: 0;
+}
+
+.service-grid {
+    display: grid;
+    /* use a larger minimum width per card so they appear wider */
+    grid-template-columns: repeat(4, minmax(260px, 1fr)); 
+    gap: 48px; /* add a little more spacing between wider cards */
+}
+
+.service-card {
+    background-color: var(--card-bg-color);
+    padding: 36px 32px;
+    border-radius: 18px;
+    text-align: left;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.06); /* Softer, larger shadow */
+    transition: box-shadow 0.3s ease;
+}
+
+.service-card:hover {
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.10);
+}
+
+.card-image-placeholder {
+    height: 180px; /* larger artwork area */
+    margin-bottom: 28px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.card-image-placeholder img {
+    max-width: 78%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.service-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-top: 0;
+    margin-bottom: 18px;
+}
+
+.service-card p {
+    font-size: 15px;
+    color: #666666;
+    margin: 0;
+    line-height: 1.8;
+}
+
+/* Responsive scale-down rules when bigger sizes are used */
+@media (max-width: 1200px) {
+    .navbar{padding:28px 60px}
+    .logo-icon{font-size:48px}
+    .nav-links a{font-size:18px;margin:0 18px}
+    .quote-btn{padding:14px 30px;font-size:16px}
+    .text-content h1{font-size:4.8em}
+    .image-content img{height:640px}
+    .service-card{padding:34px}
+}
+@media (max-width: 1024px) {
+    .text-content h1{font-size:3.8em}
+    .image-content img{height:520px}
+    .nav-links a{font-size:16px}
+    .quote-btn{padding:12px 22px}
+    .service-grid{gap:28px}
+    .service-card h3{font-size:20px}
+    .service-card p{font-size:16px}
+}
+@media (max-width: 768px) {
+    .navbar{padding:12px 18px}
+    .logo-icon{font-size:34px}
+    .logo-text{font-size:14px}
+    .nav-links{display:none}
+    .quote-btn{padding:10px 16px;font-size:13px}
+    .text-content h1{font-size:2.6em}
+    .image-content img{height:360px}
+    .service-grid{grid-template-columns:1fr;gap:20px}
+    .service-card{padding:22px}
+}
+
+/* --- Responsive Design for Service Grid --- */
+@media (max-width: 1024px) {
+    .service-grid {
+        grid-template-columns: repeat(2, 1fr); 
+    }
+    .service-offerings {
+        padding: 60px 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        padding: 12px 18px;
+    }
+    .nav-links {
+        display: none; /* Hide for simple mobile view */
+    }
+    .logo-icon{font-size:34px}
+    .logo-text{font-size:14px}
+    .quote-btn{padding:10px 16px;font-size:13px}
+    .hero-section {
+        padding: 30px 20px 0;
+        min-height: auto;
+    }
+    .content-container {
+        flex-direction: column;
+    }
+    .text-content {
+        max-width: 100%;
+        text-align: center;
+        padding-top: 0;
+    }
+    .text-content h1 {
+        font-size: 2.5em;
+    }
+    .text-content p {
+        max-width: 100%;
+        margin-bottom: 20px;
+    }
+    .action-buttons {
+        margin-bottom: 40px;
+    }
+    .image-content {
+        justify-content: center;
+    }
+    .image-content img {
+        height: 400px;
+    }
+    .rating-badge {
+        left: 20px;
+        bottom: 20px;
+    }
+    .stats-badge {
+        right: 20px;
+        bottom: 20px;
+        width: 150px;
+        padding: 10px;
+    }
+    .service-grid {
+        grid-template-columns: 1fr; 
+        gap: 20px;
+    }
+}
+
+/* ------------------ Responsive & Text Positioning Improvements ------------------ */
+/* Center hero content vertically and provide safer spacing */
+.hero-section {
+    display: flex;
+    align-items: center; /* vertically center content within hero */
+    padding-top: 40px; /* slightly reduce top padding when centering */
+}
+
+.content-container {
+    align-items: center; /* center columns vertically */
+}
+
+/* Make text block more vertically centered visually */
+.text-content {
+    padding-top: 0; /* remove extra top padding because hero is now centered */
+}
+
+/* Breakpoint: medium screens (tablets / small laptops) */
+@media (max-width: 900px) {
+    .content-container {
+        flex-direction: column-reverse; /* image goes on top, text below for smaller screens */
+        gap: 30px;
+        padding: 0 24px;
+    }
+
+    .text-content {
+        max-width: 100%;
+        text-align: center;
+        padding: 10px 0 30px;
+    }
+
+    .image-content {
+        justify-content: center;
+    }
+
+    .image-content img {
+        height: 420px; /* scale down hero image on medium screens */
+    }
+
+    .text-content h1 {
+        font-size: 3.2em; /* scale headline down */
+        line-height: 1.05;
+    }
+
+    .action-buttons .btn { padding: 16px 28px; }
+}
+
+/* Breakpoint: small tablets / large phones */
+@media (max-width: 768px) {
+    .navbar { padding: 12px 28px; }
+    .nav-links a { display: none; } /* hide large nav links on small screens */
+    .quote-btn { padding: 10px 16px; }
+
+    .image-content img { height: 320px; }
+    .text-content h1 { font-size: 2.6em; }
+    .text-content p { font-size: 0.95em; max-width: 100%; }
+    .bg-underline{width:220px}
+}
+
+/* Breakpoint: phones */
+@media (max-width: 480px) {
+    .hero-section { padding: 20px 12px; }
+    .image-content img { height: 240px; }
+    .text-content h1 { font-size: 1.9em; }
+    .quote-btn, .action-buttons .btn { padding: 12px 18px; font-size: 0.85em; }
+    .bg-underline{width:140px}
+}
+
+/* End responsive improvements */
+
+/* ------------------ Footer (pink band) ------------------ */
+.site-footer {
+    width: 100%;
+    background: transparent;
+}
+.site-footer .footer-bar {
+    height: 56px; /* same visual height as the attachment */
+    background: linear-gradient(180deg, rgba(244,182,192,1) 0%, rgba(255,224,231,1) 100%);
+    box-shadow: inset 0 -1px 0 rgba(0,0,0,0.02);
+}
+
+@media (max-width: 480px) {
+    .site-footer .footer-bar { height: 48px; }
+}
+
+/* End footer styles */
+
+.footer-logos {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    align-items: center;
+    padding: 28px 20px 56px; /* space below the logos and above the pink bar */
+    background: transparent;
+}
+.footer-logos img {
+    width: 92px;
+    height: auto;
+    display: block;
+    filter: none;
+}
+
+@media (max-width: 768px) {
+    .footer-logos { gap: 28px; padding: 20px 12px 40px; }
+    .footer-logos img { width: 72px; }
+}
+
+@media (max-width: 480px) {
+    .footer-logos { gap: 16px; padding: 14px 8px 28px; }
+    .footer-logos img { width: 56px; }
+}
