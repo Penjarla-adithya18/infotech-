@@ -24,6 +24,12 @@
             <a href="#">FAQ</a>
         </nav>
         <button class="quote-btn">Get A Quote</button>
+        <!-- Mobile nav toggle (hamburger) -->
+        <button class="mobile-nav-toggle" aria-label="Open menu">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+        </button>
     </header>
     <main class="hero-section">
         <div class="content-container">
@@ -102,6 +108,50 @@
             </div>
         </div>
     </section>
+    <!-- Off-canvas mobile menu -->
+    <aside class="mobile-menu" aria-hidden="true">
+        <div class="mobile-menu-header">
+            <div class="mobile-logo">
+                <img src="assets/logo.png" alt="Company logo" style="height:48px; display:block;">
+            </div>
+            <button class="mobile-close" aria-label="Close menu">✕</button>
+        </div>
+        <nav class="mobile-menu-links">
+            <a href="#">Home</a>
+            <a href="#">About Us</a>
+            <a href="#">Our Services</a>
+            <a href="#">Pricing</a>
+            <a href="#">FAQ</a>
+        </nav>
+        <div class="mobile-cta-wrap">
+            <button class="btn contact-btn mobile-contact">CONTACT US</button>
+        </div>
+    </aside>
+    <script>
+        (function(){
+            const toggle = document.querySelector('.mobile-nav-toggle');
+            const menu = document.querySelector('.mobile-menu');
+            const closeBtn = document.querySelector('.mobile-close');
+
+            function openMenu(){
+                menu.setAttribute('aria-hidden','false');
+                document.body.style.overflow='hidden';
+            }
+            function closeMenu(){
+                menu.setAttribute('aria-hidden','true');
+                document.body.style.overflow='';
+            }
+
+            if(toggle){ toggle.addEventListener('click', openMenu); }
+            if(closeBtn){ closeBtn.addEventListener('click', closeMenu); }
+            // close when clicking outside the menu
+            document.addEventListener('click', function(e){
+                if(menu.getAttribute('aria-hidden')==='false' && !menu.contains(e.target) && !toggle.contains(e.target)){
+                    closeMenu();
+                }
+            });
+        })();
+    </script>
     
     </body>
 </html>
